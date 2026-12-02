@@ -22,3 +22,10 @@ print(l3)
 # print(l3.clear())
 l3.clear()
 print(l3)
+
+fruits = ["apple", "mango", "banana", "kiwi"]
+
+last = fruits.pop()        # removes "kiwi", returns it
+fruits.remove("apple")     # removes by value
+del fruits[0]              # removes "mango" by position, returns nothing
+print(fruits)              # ['banana']

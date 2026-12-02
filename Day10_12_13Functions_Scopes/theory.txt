@@ -1,0 +1,246 @@
+Python Functions – Complete Notes
+Dec 1, 2026 · @Nee
+1. What is a function?
+A function is a named block of code that does one job. You write it once and use (call) it as many times as you need.
+Real-life analogy: a recipe card called "Make Tea". Writing the card = defining the function. Saying "make tea" = calling it.
+Why functions exist:
+• DRY (Don't Repeat Yourself): write the logic once, reuse it everywhere.
+• Readability: a name like calculate_grade() explains what the code does.
+• Easy fixing: a bug is fixed in one place, not ten.
+• Easy testing: each small job can be checked on its own.
+Django link: a Django view is just a function that receives a request and returns a response. Functions are the foundation of Django.
+2. Defining and calling a function
+General syntax
+def function_name():
+    statement_1
+    statement_2
+
+function_name()   # call it
+• def = keyword that starts a function definition.
+• function_name = same rules as variables; use snake_case and start with a verb (print_cart_items, calculate_total).
+• () = holds parameters (empty if none).
+• : = starts the block; the body must be indented (4 spaces).
+• Defining a function runs nothing. The body runs only when the function is called.
+• A function must be defined before it is called (Python reads top to bottom).
+Example
+def say_welcome():
+    print("Welcome to the Student Marks Helper!")
+
+say_welcome()
+say_welcome()   # runs again
+Common mistake: writing say_welcome without () only refers to the function; it does not run it.
+3. Parameters and arguments
+General syntax
+def function_name(parameter1, parameter2):
+    ...
+
+function_name(argument1, argument2)
+Term
+Where it appears
+Meaning
+Parameter
+In the def line
+An empty box (variable name) waiting for a value
+Argument
+In the call
+The actual value put into the box
+Example
+def show_marks(name, marks):
+    print(name, "scored", marks)
+
+show_marks("Ravi", 78)   # Ravi scored 78
+• name, marks are parameters; "Ravi", 78 are arguments.
+• Positional arguments: values are matched by position — first argument → first parameter. Order matters.
+• Too few or too many arguments → TypeError.
+4. The return statement
+return sends a value back to the place where the function was called, so it can be stored and reused.
+General syntax
+def function_name(parameters):
+    ...
+    return value
+Example
+def add_marks(maths, science):
+    total = maths + science
+    return total
+
+result = add_marks(80, 75)
+print("Total:", result)   # Total: 155
+print vs return
+
+print()
+return
+What it does
+Shows a value on the screen
+Sends a value back to the caller
+Can you store the result?
+No
+Yes
+Ends the function?
+No
+Yes, immediately
+• A function with no return automatically returns None.
+• return ends the function: lines after it (inside the function) never run.
+• A function can have several returns (e.g. inside if/elif/else), but only one runs per call.
+5. Default parameter values
+A default gives a parameter a fallback value used when no argument is passed.
+General syntax
+def function_name(parameter=default_value):
+    ...
+Example
+def add_to_cart(item, quantity=1):
+    print("Added", quantity, "x", item)
+
+add_to_cart("Mobile")      # Added 1 x Mobile
+add_to_cart("Shoes", 2)    # Added 2 x Shoes
+• item is required; quantity is optional.
+• Rule: required parameters first, default parameters after. def f(quantity=1, item): → SyntaxError.
+6. Keyword arguments
+Arguments can be passed by name instead of by position.
+General syntax
+function_name(parameter_name=value)
+Example
+def place_order(item, quantity=1, gift_wrap=False, address="Not given"):
+    print(item, quantity, gift_wrap, address)
+
+place_order("Watch", 1, False, "Hyderabad")       # positional
+place_order(address="Hyderabad", item="Watch")    # keyword: order doesn't matter
+place_order("Watch", address="Hyderabad")         # skip optional ones
+Why use them: clearer calls, order doesn't matter, and you can skip optional parameters.
+Rule: positional arguments before keyword arguments. place_order(item="Watch", "Hyderabad") → SyntaxError.
+Django link: models.CharField(max_length=100, blank=True) uses keyword arguments.
+7. Passing a list to a function
+Any value can be an argument — including a list. This lets one function handle any number of items.
+General syntax
+def function_name(list_parameter):
+    for item in list_parameter:
+        ...
+
+my_list = [value1, value2, value3]
+function_name(my_list)
+Example
+def calculate_total(marks):
+    total = 0
+    for m in marks:
+        total = total + m
+    return total
+
+print(calculate_total([85, 72, 90]))           # 247
+print(calculate_total([60, 70, 80, 90, 100]))  # 400
+• len(list) gives the number of items: average = total / len(marks).
+Warning — lists can be changed inside a function. The function receives the same list, not a copy, so a change made inside the function (such as adding an item) also changes the list outside.
+Numbers and strings don't behave this way. (Reason: lists are mutable — covered in the Lists lesson.)
+8. *args and **kwargs
+Used when you don't know how many arguments will be passed. The stars do the work; args and kwargs are just conventional names.
+*args collects any number of extra positional values into a tuple. Example: add_all(2, 3, 4) gives args = (2, 3, 4).
+**kwargs collects any number of extra keyword arguments into a dictionary. Example: show_profile(name="Deepi", city="Hyderabad") gives kwargs = {"name": "Deepi", "city": "Hyderabad"}.
+Order rule (fixed):
+def function_name(normal_params, *args, default_params, **kwargs):
+Most common form: def f(required, *args, **kwargs): — **kwargs is always last.
+def place_order(customer, *items, **details):
+    ...
+
+place_order("Deepi", "Mobile", "Watch", address="Hyderabad", gift_wrap=True)
+# customer = "Deepi"
+# items    = ("Mobile", "Watch")
+# details  = {"address": "Hyderabad", "gift_wrap": True}
+
+*args
+**kwargs
+Symbol
+one star *
+two stars **
+Collects
+extra positional arguments
+extra keyword arguments
+Becomes a
+tuple
+dictionary
+Call looks like
+f(1, 2, 3)
+f(a=1, b=2)
+Django link: def save(self, *args, **kwargs): super().save(*args, **kwargs) means "accept any arguments and pass them all along".
+Why use positional, *args and **kwargs together?
+Combining them gives a function a fixed, guaranteed part and a flexible, open part at the same time.
+Part
+What it guarantees
+Example in place_order
+Normal (positional) parameters
+Information the function cannot work without
+customer — every order needs one
+*args
+Any number of similar values
+items — 1 item or 20 items
+Default / keyword-only parameters
+Known options with a fallback
+gift_wrap=False
+**kwargs
+Any extra named details you can't predict
+address, coupon, delivery_slot
+Why this matters:
+1.  Required data is enforced. Forget customer and Python raises an error immediately, instead of the bug appearing later.
+2.  Flexible without rewriting. The same function handles a 1-item order and a 20-item order, with or without extra details.
+3.  Future-proof. New options can be passed through **kwargs without changing the function signature or breaking existing calls.
+4.  Passing arguments along (wrappers). A function can accept whatever it receives and forward it unchanged to another function. This is the main reason you see *args, **kwargs in Django and in decorators.
+How Python sorts the arguments (step by step):
+1.  Positional values fill the normal parameters, left to right.
+2.  Leftover positional values go into *args (a tuple).
+3.  Keyword arguments matching a named parameter fill that parameter.
+4.  Leftover keyword arguments go into **kwargs (a dictionary).
+Important: parameters after *args are keyword-only.
+def place_order(customer, *items, gift_wrap=False): ...
+
+place_order("Deepi", "Mobile", True)             # True goes into items!
+place_order("Deepi", "Mobile", gift_wrap=True)   # correct
+Because *args swallows every extra positional value, a parameter written after it can only be set by name. This is a common source of silent bugs.
+Where you will see the combination in Django: def get(self, request, *args, **kwargs) in views and super().save(*args, **kwargs) in models.
+• request is required (positional): every view needs it.
+• *args, **kwargs collect anything else Django sends (for example, values captured from the URL) and pass it on safely, so your code keeps working even if Django adds new arguments in a future version.
+9. Good practice and style
+• Functions can call other functions: calculate_average() can reuse calculate_total().
+• Single responsibility: each function does one job (total, average, grade) — this is how professional code is organised.
+• Naming: snake_case, start with a verb (print_cart_items, not items_cart).
+• PEP 8 spacing: leave two blank lines between a function definition and the next top-level code.
+• Separate data from calls: store values in a variable first (my_cart = [...]), then pass the variable.
+• Layout: define all functions at the top, main program at the bottom.
+10. Common errors and revision
+Common errors
+Error
+Cause
+Fix
+TypeError: missing 1 required positional argument
+Called with too few arguments
+Pass all required arguments or add a default
+TypeError: takes 2 positional arguments but 3 were given
+Too many arguments
+Remove extras or use *args
+NameError: name 'x' is not defined
+Called before defining, or a typo in the name
+Define first; check spelling
+SyntaxError: non-default argument follows default argument
+Default parameter before a required one
+Put required parameters first
+IndentationError
+Body not indented
+Indent the body 4 spaces
+Result is None
+Used print instead of return
+Use return
+Quick revision cheat sheet
+def name():                          # define
+name()                               # call
+def f(a, b):                         # parameters
+f(1, 2)                              # positional arguments
+return value                         # send a value back
+def f(a, b=10):                      # default value
+f(b=5, a=1)                          # keyword arguments
+def f(*args):                        # many positional -> tuple
+def f(**kwargs):                     # many keyword -> dictionary
+def f(a, *args, b=1, **kwargs):      # full order
+Practice questions
+1.  What is the difference between a parameter and an argument?
+2.  What does a function return if it has no return statement?
+3.  Why must default parameters come after required ones?
+4.  What type is args? What type is kwargs?
+5.  Is def test(**kwargs, *args): valid? Why?
+6.  Write highest_mark(marks) that returns the biggest mark using a loop (no max()).
+7.  Write calculate_bill(price, quantity=1, discount=0) that returns the final amount after a percentage discount.

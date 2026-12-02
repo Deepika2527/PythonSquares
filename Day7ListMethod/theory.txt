@@ -93,6 +93,9 @@ append() → modifies the list → returns None
 pop()    → modifies the list → returns removed element
 index()  → doesn't modify → returns index
 count()  → doesn't modify → returns count
+pop(): removes by index, uses the last item if none is given, returns it ✅
+remove(): removes by value ✅-it removes only the first match, and gives ValueError if the value isn't in the list. Students hit both of these.
+del: removes by position, doesn't return ✅
 -----------------------------------------------------------------------------------
 
 But why print(l1.extend(l2)) will retun none but if we take l1.extend(l2) and then print(l1) the l1 will be modified

@@ -1,0 +1,191 @@
+for  fruit  in  fruits  :
+ │     │     │     │    │
+ │     │     │     │    └── 5. colon: always needed
+ │     │     │     └─────── 4. the collection to go through
+ │     │     └───────────── 3. keyword "in"
+ │     └─────────────────── 2. loop variable: holds the CURRENT item
+ └───────────────────────── 1. keyword "for"
+
+    print(fruit)
+│
+└── 6. body: indented 4 spaces; runs once for EACH item
+syntax:
+for variable in sequence:
+    # body: code that runs once for each item
+
+range(): general syntax
+range(stop)                 # 0, 1, 2 ... stop-1
+range(start, stop)          # start ... stop-1
+range(start, stop, step)    # start ... stop-1, jumping by step
+
+-------------------------------------------------------------------------------------------
+What is a while loop?
+
+In simple words: a while loop keeps repeating as long as a condition is True. The moment the condition becomes False, it stops.
+
+The word itself tells you what it does: "while this is true, keep doing it."
+
+A real-life example
+
+Think of eating rice at lunch:
+
+While I'm still hungry → take another bite.
+
+You don't decide beforehand "I'll take exactly 23 bites." You just keep checking, "am I still hungry?" Yes → another bite. No → stop.
+
+That's exactly how a while loop works:
+
+Check the condition
+If True → run the code, then go back to step 1
+If False → stop, and move on to the code after the loop
+--------------------------------------------------------------------------------------------
+
+
+The simple rule:
+
+You know the count, or have a collection(Use when you know how many times, or have a list to go through) → for ->Run 5 times with range(5)->"Do this for each item"
+You're waiting for a condition to change(Use when you don't know how many times; you repeat until something happens) → while->	Keep asking for a password until it's correct->Keep a game running until the player quits->"Do this while a condition is true"
+
+
+The for loop
+A for loop repeats code once for each item in a collection. Use it when you have a list or know how many times to repeat.
+for variable in collection:
+    code_to_repeat
+skills = ["Python", "HTML", "JavaScript"]
+
+for skill in skills:
+    print("Skill:", skill)
+Points to memorise:
+1.  The loop variable is a box. Each round, Python puts the next item into it.
+2.  The colon : at the end of the for line is required.
+3.  Indentation (4 spaces) decides what repeats. Indented lines run every round; unindented lines run once, after the loop ends.
+4.  Naming convention: plural list, singular item (projects / project). Python accepts any name, but clear names are expected in real code.
+5.  A for loop can run zero times, if the list is empty.
+6.  Going through items one by one is called iteration. Anything you can loop over (list, string, range) is an iterable.
+7.  Printing text with a variable: + joins text to text only; commas in print() add a space automatically and also work with numbers.
+8.  "word" in quotes prints the word itself; word without quotes prints the value stored in the variable.
+9.  Python updates the loop variable automatically, so a for loop cannot become infinite by forgetting an update.
+10.  Django link: templates use the same idea, {% for skill in skills %}, to show lists on a page.
+2. range()
+range() produces a sequence of numbers, so a for loop can repeat a fixed number of times without a list.
+Form
+Numbers produced
+Example output
+range(stop)
+0 up to stop - 1
+range(5) gives 0 1 2 3 4
+range(start, stop)
+start up to stop - 1
+range(1, 6) gives 1 2 3 4 5
+Points to memorise:
+1.  It starts at 0 unless you give a start.
+2.  It stops before the stop number; the stop number is never included.
+3.  range(1, n + 1) is the usual way to count 1 to n.
+4.  i is the common name for a counter (short for index).
+5.  If you only need to repeat ("do this 3 times"), you do not have to use i inside the loop.
+6.  "Number: " + i fails because i is an int. Fix with str(i) or use a comma in print().
+3. The while loop
+A while loop repeats as long as a condition is True. Use it when you do not know in advance how many times it will run.
+while condition:
+    code_to_repeat
+count = 1               # 1. START
+while count <= 5:       # 2. CONDITION
+    print(count)
+    count += 1          # 3. UPDATE
+Points to memorise:
+1.  The condition is checked before every round, including the first.
+2.  So a while loop can run zero times, if the condition is False at the start.
+3.  Every while loop needs three parts: START (initial value), CONDITION (when to keep going), UPDATE (a change that can make the condition False).
+4.  Missing the UPDATE gives an infinite loop. Stop it with Ctrl + C in the terminal.
+5.  count += 1 means count = count + 1; -= works the same way for subtracting.
+6.  Flag pattern: a True/False variable such as is_playing controls the loop; set it to False inside the loop to stop.
+7.  Real-world uses: login retries, menus, game loops, servers that keep listening for requests.
+4. Do-while in Python
+Python has no do-while loop and no do keyword. JavaScript, Java, C and C++ have one. In Python we copy the behaviour with while True and a break at the end.
+while True:
+    code_to_run          # runs at least once
+    if stop_condition:
+        break            # check at the end
+Points to memorise:
+1.  while checks first and can run 0 times; do-while runs first and always runs at least once.
+2.  while True enters the loop without checking anything; break is the only way out.
+3.  The if checks the opposite of the JavaScript condition: JS repeats while count <= 5, Python stops when count > 5.
+4.  Typical uses: a menu shown at least once, asking for input until it is valid.
+5. break and continue
+break stops the whole loop; continue skips the rest of the current round and moves to the next one.
+Keyword
+Works in for
+Works in while
+Effect
+break
+Yes
+Yes
+Exits the loop immediately; code after the loop runs next
+continue
+Yes
+Yes
+Skips the rest of this round; the loop carries on
+for i in range(1, 6):
+    if i == 3:
+        continue     # output: 1 2 4 5
+    print(i)
+Points to memorise:
+1.  Both work only inside a loop. Outside one you get SyntaxError: 'break' outside loop.
+2.  They almost always sit inside an if; a bare break would stop the loop in round one.
+3.  break overrides the loop condition, even in while count <= 100.
+4.  Most common use of break: searching a list and stopping once the item is found, which saves time on large lists.
+5.  Danger in while loops: if continue runs before the UPDATE line, the variable never changes and the loop becomes infinite. Put the update before any continue.
+6.  In for loops this danger does not exist, because Python moves to the next item automatically.
+6. Choosing a loop
+Known count or a collection: for. Repeat until something changes: while. Must run at least once: while True with break.
+Loop
+Use when
+Minimum runs
+Example
+for
+You have a list, or know the count
+0
+Print every project in a list
+while
+The number of rounds is unknown
+0
+Keep asking for a password until it is correct
+while True + break (do-while)
+The body must run at least once
+1
+Show a menu, then ask whether to continue
+7. Common student mistakes
+Most loop bugs come from indentation, off-by-one ranges, and missing updates.
+Mistake
+What happens
+How to explain the fix
+Missing colon after for / while
+SyntaxError
+Every block-starting line ends with :, same as if
+Wrong indentation
+A line repeats when it should run once, or the reverse
+Indented = inside the loop; not indented = after the loop
+Expecting range(5) to include 5
+Off by one
+Start at the first number, stop before the second
+"Text " + number
+TypeError: can only concatenate str (not "int") to str
+Use str(number) or a comma in print()
+Forgetting the UPDATE in while
+Infinite loop
+Check START, CONDITION, UPDATE; stop with Ctrl + C
+continue before the update in while
+Infinite loop
+Move the update above the continue
+Printing the variable name in quotes
+Prints the word, not the value
+Quotes = literal text; no quotes = value of the variable
+Misleading names (for skill in projects)
+Code runs but confuses readers
+Plural list, singular item
+if(x==5):
+Works, but not Python style
+No brackets needed: if x == 5: (a JavaScript habit)
+Teaching tip: when a loop contains an if, have students draw a trace table, one row per round, instead of working it out in their heads.
+8. Interview questions
+Short model answers to practise saying aloud.

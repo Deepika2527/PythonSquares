@@ -1,0 +1,52 @@
+What is LEGB?
+
+When your code uses a name (like attempts, balance or print), Python has to find out what that name refers to. It searches four places, in a fixed order, and stops at the first match:
+
+L → E → G → B
+
+L  Local      inside the current function
+E  Enclosing  inside any outer function(s), for nested functions
+G  Global     top level of the file
+B  Built-in   names Python provides automatically (print, len, int, input...)
+
+If the name isn't found in any of the four, you get NameError.
+
+House picture, final version
+┌──────────────── B: BUILT-IN (the city: print, len, int...) ────────────────┐
+│ ┌─────────────── G: GLOBAL (the hall / file) ──────────────────────────┐   │
+│ │ ┌──────────── E: ENCLOSING (outer function / room) ───────────────┐  │   │
+│ │ │ ┌───────── L: LOCAL (inner function / cupboard) ─────────────┐  │  │   │
+│ │ │ │   Python starts searching HERE and moves outward  →→→      │  │  │   │
+│ │ │ └─────────────────────────────────────────────────────────────┘  │  │   │
+│ │ └──────────────────────────────────────────────────────────────────┘  │   │
+│ └───────────────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Python always searches from the inside out, never from the outside in.
+
+2. One example for each level
+python
+bank = "SBI"                          # G: global
+
+def atm_session():
+    branch = "Hyderabad"              # E: enclosing (for show_details)
+
+    def show_details():
+        card = "Visa"                 # L: local
+        print(card)                   # found in L
+        print(branch)                 # not in L → found in E
+        print(bank)                   # not in L, E → found in G
+        print(len(card))              # len: not in L, E, G → found in B
+
+    show_details()
+
+atm_session()
+
+Output:
+
+Visa
+Hyderabad
+SBI
+4
+
+Even print and len are found by this same search. They come from the Built-in level.
